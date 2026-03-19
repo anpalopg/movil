@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="loginForm" (ngSubmit)="ingresoUsuario($event)">
+    <h4>Inicio de Sesion</h4>
+
+
+    <ion-item>
+      <ion-input formControlName="email" type="email" aria-placeholder="email" required></ion-input>
+    </ion-item>
+    <ion-chip color="danger" *ngIf="emailField?.errors && emailField?.dirty">
+      <ion-label *ngIf="emailField?.hasError('email')">email invalido</ion-label>
+      <ion-label *ngIf="emailField?.hasError('required')">email requerido</ion-label>
+    </ion-chip>
+
+
+    <ion-item>
+      <ion-input formControlName="password" type="password" aria-placeholder="contraseña" minlength="6"></ion-input>
+    </ion-item>
+    <ion-chip color="danger" *ngIf="passField?.errors && passField?.dirty">
+      <ion-label *ngIf="passField?.hasError('minlength')">debe tener un minimo de caracteres la contraseña</ion-label>
+      <ion-label *ngIf="passField?.hasError('required')">la contraseña es requerida</ion-label>
+    </ion-chip>
+
+
+    <ion-button type="submit" expand="block">Ingresar</ion-button>
+
+
+    <p>No estas registrado? <a routerLink="/register">registrate</a></p>
+    <p>Olvidaste tu contraseña? <a routerLink="/recover">recuperala !!</a></p>
+  </form>
+</ion-content>

@@ -1,0 +1,29 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="registerForm" (ngSubmit)="registerUsuario($event)">
+    <h4>Registrar Usuario por email</h4>
+
+
+    <ion-item>
+      <ion-input formControlName="email" type="email" aria-placeholder="email" required></ion-input>
+    </ion-item>
+    <ion-chip color="danger" *ngIf="emailField?.errors && emailField?.dirty">
+      <ion-label *ngIf="emailField?.hasError('email')">email invalido</ion-label>
+      <ion-label *ngIf="emailField?.hasError('required')">email requerido</ion-label>
+    </ion-chip>
+
+
+    <ion-item>
+      <ion-input formControlName="password" type="password" aria-placeholder="contraseña" minlength="6"></ion-input>
+    </ion-item>
+    <ion-chip color="danger" *ngIf="passField?.errors && passField?.dirty">
+      <ion-label *ngIf="passField?.hasError('minlength')">debe tener un mínimo de caracteres la contraseña</ion-label>
+      <ion-label *ngIf="passField?.hasError('required')">la contraseña es requerida</ion-label>
+    </ion-chip>
+
+
+    <ion-button type="submit" expand="block">Registrarse</ion-button>
+
+
+    <p>¿ya estas registrado? <a routerLink="/login">Ingresa</a></p>
+  </form>
+</ion-content>

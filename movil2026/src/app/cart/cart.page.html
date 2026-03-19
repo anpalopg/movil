@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Carrito de Música</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="cartItems.length > 0; else emptyCart">
+    <ion-item *ngFor="let item of cartItems">
+      <ion-label>
+        <h2>{{ item.song.titulo }}</h2>
+        <p>{{ item.song.artista }} ({{ item.song.anio }})</p>
+        <p>${{ item.song.precio }} c/u · Cantidad: {{ item.quantity }} · Subtotal: ${{ (item.song.precio * item.quantity) | number:'1.2-2' }}</p>
+      </ion-label>
+      <ion-button fill="clear" (click)="dec(item.song.id)">-</ion-button>
+      <ion-button fill="clear" (click)="inc(item.song.id)">+</ion-button>
+      <ion-button color="danger" (click)="removeItem(item.song.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+  <ng-template #emptyCart>
+    <div class="ion-text-center ion-padding">
+      <p>El carrito está vacío.</p>
+    </div>
+  </ng-template>
+
+  <ion-item lines="none">
+    <ion-label><strong>Total</strong></ion-label>
+    <ion-note slot="end"><strong>${{ total | number:'1.2-2' }}</strong></ion-note>
+  </ion-item>
+
+  <ion-button expand="block" color="primary" (click)="checkout()" [disabled]="cartItems.length === 0">
+    Finalizar compra
+  </ion-button>
+  <ion-button expand="block" color="medium" (click)="clearCart()" [disabled]="cartItems.length === 0">
+    Vaciar carrito
+  </ion-button>
+</ion-content>
